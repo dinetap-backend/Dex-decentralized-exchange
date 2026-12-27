@@ -1,0 +1,15 @@
+node_modules/
+target/
+.anchor/
+.next/
+dist/
+.data/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+test-ledger/
+.surfpool/
+.keys/
+*-keypair.json
+coverage/

@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #f3f5f1;
+  --color-panel: #ffffff;
+  --color-ink: #17211c;
+  --color-muted: #5b6961;
+  --color-line: #d5dcd6;
+  --color-accent: #0b6b4f;
+  --color-accent-ink: #ffffff;
+  --color-soft: #e6efe9;
+  --color-up: #0b7a55;
+  --color-down: #b3392f;
+  --color-warn: #8a5300;
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ground: #101613;
+    --color-panel: #18201c;
+    --color-ink: #e6ede8;
+    --color-muted: #9aa9a0;
+    --color-line: #2d3932;
+    --color-accent: #6fd3ab;
+    --color-accent-ink: #0c1f17;
+    --color-soft: #22302a;
+    --color-up: #6fd3ab;
+    --color-down: #f0938a;
+    --color-warn: #e6b566;
+  }
+}
+@layer base {
+  html { color-scheme: light dark; }
+  body { @apply bg-ground text-ink font-sans antialiased; font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  button:not(:disabled) { cursor: pointer; }
+}
+@layer components {
+  .panel { @apply rounded-xl border border-line bg-panel; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-quiet { @apply inline-flex min-h-9 items-center justify-center rounded-lg border border-line px-3 text-sm hover:bg-soft disabled:opacity-50; }
+  .link { @apply text-accent underline underline-offset-2; }
+  th { @apply px-4 py-3 text-left text-sm font-medium text-muted; }
+  td { @apply px-4 py-3; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

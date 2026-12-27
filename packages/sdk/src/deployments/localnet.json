@@ -1,0 +1,25 @@
+{
+  "tokens": [
+    {
+      "mint": "4pmR9vCKxDafT7yb58GYUDU3DXmdR9G5cDbPqeaCH6EB",
+      "symbol": "dUSD",
+      "name": "Demo Dollar",
+      "decimals": 6,
+      "faucetAmount": "1000000000"
+    },
+    {
+      "mint": "p7NkSSSVSZsu6R4eRdxWcXoLzgyHDUHNj3ZjcYmkCtJ",
+      "symbol": "dSOL",
+      "name": "Demo SOL",
+      "decimals": 9,
+      "faucetAmount": "5000000000"
+    },
+    {
+      "mint": "2JY6c1MuR59SKj8w234utTMiXwV9RW3Y2nM2WUZhSoyj",
+      "symbol": "dBTC",
+      "name": "Demo Bitcoin",
+      "decimals": 8,
+      "faucetAmount": "1000000"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  program:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { SOLANA_VERSION: 3.1.10 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/v$SOLANA_VERSION/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - run: cargo fmt --check
+      - run: cargo build-sbf --manifest-path programs/dex/Cargo.toml
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - uses: actions/upload-artifact@v4
+        with: { name: program, path: target/deploy/dex.so }
+
+  typescript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter @dex/web build
+
+  e2e:
+    needs: [program, typescript]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { SOLANA_VERSION: 3.1.10 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: actions/download-artifact@v4
+        with: { name: program, path: target/deploy }
+      - run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/v$SOLANA_VERSION/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:e2e

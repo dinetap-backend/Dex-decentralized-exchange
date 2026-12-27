@@ -1,0 +1,28 @@
+{
+  "name": "dex",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.0.0",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "build:program": "anchor build && pnpm sync:idl",
+    "sync:idl": "node scripts/sync-idl.mjs",
+    "test:program": "cargo test",
+    "test": "pnpm -r --parallel test",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "setup:chain": "tsx scripts/setup.ts",
+    "test:e2e": "bash scripts/e2e.sh",
+    "dev:validator": "bash scripts/validator.sh",
+    "dev:api": "pnpm --filter @dex/api dev",
+    "dev:web": "pnpm --filter @dex/web dev"
+  },
+  "devDependencies": {
+    "@anchor-lang/core": "1.1.2",
+    "@dex/sdk": "workspace:*",
+    "@solana/spl-token": "0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "@types/node": "^22.0.0",
+    "tsx": "4.23.16",
+    "typescript": "~5.9.3"
+  }
+}
